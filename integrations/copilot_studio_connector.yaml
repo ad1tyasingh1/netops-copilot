@@ -1,0 +1,54 @@
+openapi: 3.0.1
+info:
+  title: NetOps Copilot — Azure AI Foundry Telecom Triage Connector
+  version: 1.0.0
+  description: >
+    Custom Connector schema for Microsoft Copilot Studio & Power Automate.
+    Bridges low-code Teams conversational agents with pro-code multi-agent
+    incident triage, Hybrid RAG SOP grounding, and HITL governance.
+servers:
+  - url: http://localhost:5001
+paths:
+  /api/triage:
+    post:
+      operationId: RunNetOpsTriage
+      summary: Execute multi-agent triage and SOP grounding for a telecom alarm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                alarm_id:
+                  type: string
+                  example: ALM-2026-8841
+      responses:
+        "200":
+          description: Triage diagnosis, cited SOP, Teams Adaptive Card, and OpenTelemetry trace
+  /api/audits/{audit_id}/decision:
+    post:
+      operationId: SubmitHitlDecision
+      summary: Submit Human-in-the-Loop approval or rejection for P1 escalation
+      parameters:
+        - name: audit_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [approver, decision]
+              properties:
+                approver:
+                  type: string
+                decision:
+                  type: string
+                  enum: [approve, reject]
+      responses:
+        "200":
+          description: Updated audit record and Power Automate dispatch status

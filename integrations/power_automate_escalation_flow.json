@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Power Automate Cloud Flow: Receives NetOps Copilot HITL-approved P1 incidents, posts Adaptive Card to Microsoft Teams NOC channel, and logs ticket in Dataverse."
+  },
+  "triggers": {
+    "manual_http_webhook": {
+      "type": "Request",
+      "kind": "Http",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "alarm_id": { "type": "string" },
+            "priority": { "type": "string" },
+            "escalation_team": { "type": "string" },
+            "cited_sop": { "type": "string" },
+            "approved_by": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "actions": {
+    "Create_Dataverse_Incident_Row": {
+      "type": "OpenApiConnection",
+      "inputs": {
+        "host": { "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps" },
+        "parameters": {
+          "entityName": "cr_netops_escalations",
+          "item/cr_alarmid": "@triggerBody()?['alarm_id']",
+          "item/cr_priority": "@triggerBody()?['priority']",
+          "item/cr_team": "@triggerBody()?['escalation_team']",
+          "item/cr_approvedby": "@triggerBody()?['approved_by']"
+        }
+      }
+    },
+    "Post_Adaptive_Card_To_Teams_NOC": {
+      "type": "OpenApiConnection",
+      "runAfter": { "Create_Dataverse_Incident_Row": ["Succeeded"] },
+      "inputs": {
+        "host": { "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams" },
+        "parameters": {
+          "recipient": "NOC-Escalation-Channel",
+          "messageBody": "Approved Escalation @{triggerBody()?['alarm_id']} routed to @{triggerBody()?['escalation_team']} (SOP: @{triggerBody()?['cited_sop']})."
+        }
+      }
+    }
+  }
+}

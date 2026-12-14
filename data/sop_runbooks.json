@@ -1,0 +1,42 @@
+[
+  {
+    "doc_id": "SOP-FIBER-001",
+    "title": "Backhaul Fiber Cut & Optical Signal Loss (LOS) Triage",
+    "category": "Transport / Fiber",
+    "sla_minutes": 15,
+    "escalation_team": "Regional Fiber Operations & Leased-Line ISP Desk",
+    "content": "When optical power drops below -28 dBm or LOS (Loss of Signal) alarms fire across paired eNodeB/gNodeB sites on the same ring, suspect a physical fiber cut or mux failure. Step 1: Verify OTDR fault distance from aggregation router. Step 2: Check redundant MPLS ring failover status; if failover < 50ms succeeded, classify P2, else P1 Critical. Step 3: Escalate to Regional Fiber Operations & Leased-Line ISP Desk within 15 minutes with circuit ID, affected tower count, and OTDR km marker. Mandatory Human-in-the-Loop approval required before dispatching external ISP field crew."
+  },
+  {
+    "doc_id": "SOP-RAN-002",
+    "title": "High PRB Utilization & Cell Throughput Degradation",
+    "category": "RAN / Capacity",
+    "sla_minutes": 60,
+    "escalation_team": "RAN Optimization & RF Planning Team",
+    "content": "Sustained Physical Resource Block (PRB) utilization above 85% for >30 minutes combined with DL throughput < 5 Mbps indicates localized congestion or neighboring site outage. Step 1: Query adjacent cell availability to rule out traffic spillover from a down neighbor. Step 2: Inspect RRC setup success rate and handover failure rate. Step 3: If neighbor is healthy, trigger automated load-balancing parameter review and escalate to RAN Optimization & RF Planning Team within 60 minutes (P2/P3)."
+  },
+  {
+    "doc_id": "SOP-ISP-003",
+    "title": "ISP Peering Flap, BGP Session Reset & Packet Loss",
+    "category": "Core / ISP Peering",
+    "sla_minutes": 30,
+    "escalation_team": "Core IP Network & Upstream ISP NOC",
+    "content": "Repeated BGP state transitions (Idle/Active/Established flaps > 3 times in 10 minutes) or > 2% ICMP packet loss toward upstream IXP indicates ISP peering instability or DDoS saturation. Step 1: Validate interface CRC errors on border gateway. Step 2: Shift outbound preference via BGP LocalPref to secondary transit peer if packet loss exceeds 3%. Step 3: Open joint bridge with Core IP Network & Upstream ISP NOC within 30 minutes with AS-path logs and traceroute snapshots."
+  },
+  {
+    "doc_id": "SOP-PWR-004",
+    "title": "Site Mains Power Failure & DG Battery Autonomy Alert",
+    "category": "Passive Infra / Power",
+    "sla_minutes": 20,
+    "escalation_team": "Field Maintenance & Tower Infra Vendor",
+    "content": "Mains Grid Fail followed by DC bus voltage dropping below 47.5V indicates DG (Diesel Generator) auto-start failure or battery bank depletion. Estimated autonomy remaining under 45 minutes requires immediate P1 dispatch. Step 1: Remotely verify rectifier alarm and DG fuel sensor telemetry. Step 2: Check if site serves enterprise VIP SLA or hospital zone. Step 3: Dispatch Field Maintenance & Tower Infra Vendor within 20 minutes with site access token and backup battery health log."
+  },
+  {
+    "doc_id": "SOP-SEC-005",
+    "title": "Enterprise AI Governance & Telemetry Data Privacy Policy",
+    "category": "Governance / Responsible AI",
+    "sla_minutes": 10,
+    "escalation_team": "Cloud SecOps & Responsible AI Governance Lead",
+    "content": "All telecom operational telemetry ingested by AI copilots must undergo automated PII/SPII redaction (masking subscriber MSISDNs, IMSI, IMEI, personal emails, and raw public IPv4 customer endpoints) prior to LLM inference. Autonomous webhook triggers to external ISP vendors or Power Automate dispatch flows for P1 Critical incidents must pause at a Human-in-the-Loop (HITL) approval gate authenticated via Microsoft Entra ID RBAC."
+  }
+]
